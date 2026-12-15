@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://br8y52vbq4gyg"]
+
+[ext_resource type="Texture2D" uid="uid://dt3rudnjf2leb" path="res://taiyaki.png" id="1_6txxi"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2uxsy"]
+bounce = 0.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xow1m"]
+
+[node name="Taiyaki" type="RigidBody2D" unique_id=2111546822 groups=["taiyaki"]]
+scale = Vector2(0.5, 0.5)
+physics_material_override = SubResource("PhysicsMaterial_2uxsy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=142249452]
+scale = Vector2(500, 500)
+texture = ExtResource("1_6txxi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=791636358]
+rotation = 1.8587756
+shape = SubResource("CircleShape2D_xow1m")
