@@ -1,3 +1,12 @@
 [gd_scene format=3 uid="uid://8qtqynb5nis2"]
 
+[ext_resource type="PackedScene" uid="uid://l7o5p1o1a2wi" path="res://bird.tscn" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://br8y52vbq4gyg" path="res://taiyaki.tscn" id="2_h2yge"]
+
 [node name="Main" type="Node2D" unique_id=133176584]
+
+[node name="Bird" parent="." unique_id=1348682529 instance=ExtResource("1_0xm2m")]
+position = Vector2(-491, -216)
+
+[node name="Taiyaki" parent="." unique_id=2111546822 instance=ExtResource("2_h2yge")]
+position = Vector2(-366, -361)
