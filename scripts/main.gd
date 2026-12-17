@@ -55,7 +55,13 @@ func get_current_gap() -> float:
 		return 160.0
 	else:
 		return 145.0
-		
-func _on_spawn_timer_timeout()
+
+func _on_spawn_timer_timeout() -> void:
+	if game_over or pipes_spawned >= target_pipes:
+		spawn_timer.stop()
+		return
+
+
+
 
 
