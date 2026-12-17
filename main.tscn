@@ -4,11 +4,19 @@
 [ext_resource type="Script" uid="uid://bu817d5uc4tu" path="res://scripts/main.gd" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://br8y52vbq4gyg" path="res://taiyaki.tscn" id="2_h2yge"]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_h2yge"]
+load_path = "res://.godot/imported/backgroud.png-a5e0ada6314e3f925c42e5b0fe4ebe21.ctex"
+
 [node name="Main" type="Node2D" unique_id=133176584]
 script = ExtResource("1_h2yge")
 
+[node name="Backgroud" type="Sprite2D" parent="." unique_id=1610930649]
+position = Vector2(465, 276)
+scale = Vector2(16.032257, 13.238094)
+texture = SubResource("CompressedTexture2D_h2yge")
+
 [node name="Bird" parent="." unique_id=1348682529 instance=ExtResource("1_0xm2m")]
-position = Vector2(-491, -216)
+position = Vector2(158, 326)
 
 [node name="Taiyaki" parent="." unique_id=2111546822 instance=ExtResource("2_h2yge")]
-position = Vector2(-366, -361)
+position = Vector2(213, 211)
