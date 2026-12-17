@@ -29,4 +29,33 @@ func _ready() -> void:
 	status_label = Label.new()
 	status_label.position = Vector2(screen.x * 0.25, screen.y * 0.42)
 	status_label.add_theme_font_size_override("font_size", 24)
-	
+	status_label.visible = false
+	hud.add_child(status_label)
+
+	update_hud()
+
+	spawn_timer = Timer.new()
+	spawn_timer.wait_time = 2.1
+	spawn_timer.tiemout.connect(_on_spawn_timer_timeout)
+	add_child(spawn_timer)
+	spawn_timer.start()
+
+func get_current_speed() -> float:
+	if pipes_passed < 7:
+		return 200.0
+	elif pipes_passed < 15:
+		return 225.0
+	else:
+		return 250.0
+
+func get_current_gap() -> float:
+	if pipes_passed < 7:
+		return 180.0
+	elif pipes_passed < 15:
+		return 160.0
+	else:
+		return 145.0
+		
+func _on_spawn_timer_timeout()
+
+
