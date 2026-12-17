@@ -84,7 +84,46 @@ func _on_spawn_timer_timeout() -> void:
 	pipes_spawned += 1
 	spawn_timer.wait_time = clampf(420.0 / get_current_speed(), 1.55, 2.1)
 
+func _on_pipe_passed() -> void:
+	if game_over or japan_arrived:
+		return
+
+	pipes_passed += 1
+	update_hud()
+
+	if pipes_passed >= target_pipes:
+		trigger_japan_arrival()
+		
+func trigger_japan_arrival() -> void:
+	japan_arrived = true
+	spawn_timer.stop()
+
+	status_label.text = "YOU DODGED EVERYTHING WARRIOR, WELCOME TO HACKCLUB JAPAN"
+	status_label.visible = true
+	
+	await get_tree().create_timer(1.5).timeout
+	status_label.visible = false
 
 
+	if japan_goal_scene != null:
+		var screen := get_viewport_rect().size
+		var goal := japan_goal_scene.instantiate()
+		goal.position = Vector2(screen.x + 120.0, screen.y * 0.72)
+		add_child(goal)
 
+func _on_player_crashed() -> void:
+	if game_over:
+		return
+	game_over = true
+	get_tree().reload_current_scene()
 
+#This is for when the gamer or the evaluater actually wins the game, than just reaching
+func win_game() -> void:
+	if game_over:
+		return
+	game_over = true
+	status_label.text = "TAIYAKI "
+
+func update_hud() -> void:
+	pipe_label.text = "Taiyaki Japan by HackClub distance: %d/%d" % [pipes_passed, target_pipes]
+	
