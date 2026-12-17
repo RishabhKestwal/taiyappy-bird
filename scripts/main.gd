@@ -62,6 +62,29 @@ func _on_spawn_timer_timeout() -> void:
 		return
 
 
+	if pillar_pair_scene == null:
+		return
+
+	var screen := get_viewport_rect().size
+	var gap := get_current_gap()
+
+	var min_y := (gap * 0.5) + 70.0
+	var max_y := screen.y - (gap * 0.5) - 70.0
+	var raw_y := last_gap_y + randf_range(-175.0, 175.0)
+	var chosen_y := clampf(raw_y, min_y, max_y)
+	last_gap_y = chosen_y
+
+	var pipe := pillar_pair_scene.instantiate()
+	pipe.configure(get_current_speed(), gap)
+	pipe.position = Vector2(screen.x + 80.0, chosen_y)
+	pipe.pipe_passed.connect(_on_pipe_passed)
+	pipe.hazard_hit.connect(_on_player_crashed)
+	add_child(pipe)   
+
+	pipes_spawned += 1
+	spawn_timer.wait_time = clampf(420.0 / get_current_speed(), 1.55, 2.1)
+
+
 
 
 
