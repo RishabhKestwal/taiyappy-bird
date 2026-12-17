@@ -18,7 +18,7 @@ func _physics_process(delta: float) -> void:
 	var screen_size := get_viewport_rect().size
 	if position.y < 0.0:
 		position.y = 0.0
-		velocity.y = 0.0
+		velocity.y = jump_velocity
 
 #Restart if the bird falls below the bottom of the screen
 	if position.y >screen_size.y + 50.0:

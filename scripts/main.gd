@@ -36,7 +36,7 @@ func _ready() -> void:
 
 	spawn_timer = Timer.new()
 	spawn_timer.wait_time = 2.1
-	spawn_timer.tiemout.connect(_on_spawn_timer_timeout)
+	spawn_timer.timeout.connect(_on_spawn_timer_timeout)
 	add_child(spawn_timer)
 	spawn_timer.start()
 
@@ -98,6 +98,7 @@ func trigger_japan_arrival() -> void:
 	japan_arrived = true
 	spawn_timer.stop()
 
+#This si for when the player reached Japan, not when the game ends
 	status_label.text = "YOU DODGED EVERYTHING WARRIOR, WELCOME TO HACKCLUB JAPAN"
 	status_label.visible = true
 	
@@ -126,4 +127,3 @@ func win_game() -> void:
 
 func update_hud() -> void:
 	pipe_label.text = "Taiyaki Japan by HackClub distance: %d/%d" % [pipes_passed, target_pipes]
-	
