@@ -13,5 +13,4 @@ func _physics_process(delta: float) -> void:
 	var screen_height := get_viewport_rect().size.y
 	if position.y > screen_height + 60.0:
 		get_tree().reload_current_scene() 
-
-		
+  
