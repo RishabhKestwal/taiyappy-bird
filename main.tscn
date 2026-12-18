@@ -19,4 +19,4 @@ texture = SubResource("CompressedTexture2D_h2yge")
 position = Vector2(158, 326)
 
 [node name="Taiyaki" parent="." unique_id=2111546822 instance=ExtResource("2_h2yge")]
-position = Vector2(213, 211)
+position = Vector2(171, 211)
