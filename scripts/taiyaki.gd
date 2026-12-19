@@ -24,7 +24,13 @@ func _ready() -> void:
 func _setup_bird() -> void:
 	var scene_root := get_tree().current_scene
 	if scene_root != null:
-		var birds := scene
+		var birds := scene_root.find_children("*", "CharacterBody2D", true, false)
+		if birds.size() > 0:
+			bird = birds[0] as CharacterBody2D
+
+	if bird == null and get_parent() != null:
+
+
 
 	linear_velocity.x = 0.0
 	position.x = start_x
@@ -34,7 +40,7 @@ func _setup_bird() -> void:
 	if position.y < 20.0 and linear_velocity.y < 0.0:
 		position.y = 20.0
 		linear_velocity.y = abs(linear_velocity.y) * 0.5
-		
+
 
 	var screen_height := get_viewport_rect().size.y
 	if position.y > screen_height + 60.0:
