@@ -29,20 +29,44 @@ func _setup_bird() -> void:
 			bird = birds[0] as CharacterBody2D
 
 	if bird == null and get_parent() != null:
+		for sibling in get_parent().get_children():
+			if sibling is CharacterBody2D:
+				bird = sibling 
+				break
 
+	if bird != null:
+		add_collision_exception_with(bird)  
+		bird.add_collision_exception_with(self)  
+		lock_x = bird.global_position.x + x_offset_from_bird
 
+func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
+	var y := state.transform.origin.y
+	var vel_y := state.linear_velocity.y
 
-	linear_velocity.x = 0.0
-	position.x = start_x
+	if bounce_cooldown > 0.0:
+		bounce_cooldown -= state.step
 
-	linear_velocity.y = clamp(linear_velocity.y, -max_speed, max_speed)
+	if bird != null:
+		lock_x = bird.global_position.x + x_offset_from_bird
+		if bounce_cooldown <= 0.0:
+			var dx := absf(lock_x - bird.global_position.y)
+			var dy := absf(y - bird.global_position.y)
+			if dx < hit_width and dy < hit_height and vel_y > -100.0:
+				vel_y = bounce_velocity
+				bounce_cooldown = bounce_cooldown_time
+				if y <= bird.global_position.y + 25.0:
+					bird.velocity.y = maxf(bird.velocity.y, bird_recoil_velocity)
 
-	if position.y < 20.0 and linear_velocity.y < 0.0:
-		position.y = 20.0
-		linear_velocity.y = abs(linear_velocity.y) * 0.5
+	vel_y = clampf(vel_y, -max_speed, max_speed)
 
+	if y < 20.0 and vel_y < 0.0:
+		y = 20.0
+		vel_y = absf(vel_y) * 0.5
+
+	state.transform = Transform2D(0.0, Vector2(lock_x, y))
+	state.linear_velocity = Vector2(0.0, vel_y)
+	state.angular_velocity = 0.0
 
 	var screen_height := get_viewport_rect().size.y
-	if position.y > screen_height + 60.0:
-		get_tree().reload_current_scene() 
-  
+	if y > screen_height + 60.0:
+		get_tree().call_deferred("reload_current_scene")
