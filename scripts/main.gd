@@ -99,7 +99,8 @@ func trigger_japan_arrival() -> void:
 	spawn_timer.stop()
 
 #This si for when the player reached Japan, not when the game ends
-	status_label.text = "YOU DODGED EVERYTHING WARRIOR, WELCOME TO HACKCLUB JAPAN"
+	status_label.text = "YOU DODGED EVERYTHING WARRIOR,
+	 WELCOME TO HACKCLUB JAPAN"
 	status_label.visible = true
 	
 	await get_tree().create_timer(1.5).timeout
