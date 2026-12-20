@@ -1,3 +1,45 @@
 [gd_scene format=3 uid="uid://dvo2eqpsmr2ul"]
 
-[node name="PillarPair" type="Area2D" unique_id=1787057730]
+[ext_resource type="Script" uid="uid://o706lmfmrdeb" path="res://scripts/pillar_pair.gd" id="1_p4xtu"]
+[ext_resource type="Texture2D" uid="uid://dlghi2od42kky" path="res://pillar.png" id="2_s0moy"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0603k"]
+load_path = "res://.godot/imported/pillar.png-943ec9bb4a2ceb58db2b43f8d954f059.ctex"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s0moy"]
+size = Vector2(99.375, 269)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0603k"]
+size = Vector2(103, 304.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wpwtd"]
+size = Vector2(103, 544)
+
+[node name="PillarPair" type="Node2D" unique_id=920934292]
+script = ExtResource("1_p4xtu")
+
+[node name="TopPillar" type="Area2D" parent="." unique_id=996222568]
+
+[node name="Sprite2D" type="Sprite2D" parent="TopPillar" unique_id=1223522618]
+position = Vector2(11.1, 11.48)
+scale = Vector2(11.096773, 9.380952)
+texture = SubResource("CompressedTexture2D_0603k")
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopPillar" unique_id=1546470003]
+shape = SubResource("RectangleShape2D_s0moy")
+
+[node name="BottomPillar" type="Area2D" parent="." unique_id=1619806118]
+
+[node name="Sprite2D" type="Sprite2D" parent="BottomPillar" unique_id=272087625]
+position = Vector2(11.1, 11.48)
+scale = Vector2(11.66129, 10.77381)
+texture = ExtResource("2_s0moy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomPillar" unique_id=739018617]
+shape = SubResource("RectangleShape2D_0603k")
+
+[node name="ScoreZone" type="Area2D" parent="." unique_id=1918715009]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreZone" unique_id=180992053]
+shape = SubResource("RectangleShape2D_wpwtd")
