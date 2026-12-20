@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://l7o5p1o1a2wi" path="res://bird.tscn" id="1_0xm2m"]
 [ext_resource type="Script" uid="uid://bu817d5uc4tu" path="res://scripts/main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dvo2eqpsmr2ul" path="res://pillar_pair.tscn" id="2_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://br8y52vbq4gyg" path="res://taiyaki.tscn" id="2_h2yge"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_h2yge"]
@@ -9,6 +10,7 @@ load_path = "res://.godot/imported/backgroud.png-a5e0ada6314e3f925c42e5b0fe4ebe2
 
 [node name="Main" type="Node2D" unique_id=133176584]
 script = ExtResource("1_h2yge")
+pillar_pair_scene = ExtResource("2_1bvp3")
 
 [node name="Backgroud" type="Sprite2D" parent="." unique_id=1610930649]
 position = Vector2(465, 276)
