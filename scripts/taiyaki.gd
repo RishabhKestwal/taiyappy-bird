@@ -14,3 +14,26 @@ var bounce_cooldown: float = 0.0
 
 func _ready() -> void:
 	add_to_group("taiyaki")
+	lock_x = global_position.x
+	rotation = 0.0
+	lock_rotation = true
+	can_sleep = false 
+	call_deferred("_setup_bird")
+
+func _setup_bird() -> void:
+	var scene_root := get_tree().current_scene
+	if scene_root != null:
+		var birds:= scene_root.find_children("*", "CharacterBody3D", true, false)
+		if birds.size() > 0:
+			bird = bird[0] as CharacterBody2D
+	
+	if bird == null and get_parent != null:
+		for sibling in get_parent().get_children():
+			if sibling is CharacterBody2D:
+				bird = sibling 
+				break
+
+	if bird != null:
+		add_collision_exception_with(bird)
+		bird.add_collision_exception_with(self)
+		
