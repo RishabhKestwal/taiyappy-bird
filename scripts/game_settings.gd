@@ -56,6 +56,33 @@ func record_progress(pipes: int) -> void:
 		best_pipes = pipes
 		save_settings()
 
+func apply_audio() -> void:
+	var bus_idx: int = AudioServer.get_bus_index("Master")
+	if bus_idx <0:
+		return
+	AudioServer.set_bus_mute(bus_idx, muted or master_volume <= 0.001)
+	if master_volume > 0.001:
+		AudioServer.set_bus_volume_db(bus_idx, linear_to_db(clampf(master_volume, 0.001, 1.0)))
 
+func save_settings() -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("gameplay", "difficulty", difficulty)
+	cfg.set_value("gameplay", "target_pipes", target_pipes)
+	cfg.set_value("gameplay", "bird_safe_on_pillars", bird_safe_on_pillars)
+	cfg.set_value("gameplay", "taiyaki_pillar_game_over", taiyaki_pillar_game_over)
+	cfg.set_value("audio", "master_volume", master_volume)
+	cfg.set_value("audio", "muted", muted)
+	cfg.set_value("stats", "best_pipes", best_pipes)
+	cfg.save(SAVE_PATH)
 
-
+func load_settings() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(SAVE_PATH) != OK:
+		return
+	difficulty = str(cfg.get_value("gameplay", "difficulty", "normal"))
+	target_pipes = int((cfg.get_value("gameplay", "target_pipes", 24)))
+	bird_safe_on_pillars = bool(cfg.get_value("gameplay", "bird_safe_on_pillars", true))
+	taiyaki_pillar_game_over = bool(cfg.get_value("gameplay", "taiyaki_pillar_game_over", true))
+	master_volume = float(cfg.get_value("audio", "master_volume", 0.8))
+	muted = bool(cfg.get_value("audio", "muted", false))
+	best_pipes = int(cfg.get_value("stats", "best_pipes", 0))
