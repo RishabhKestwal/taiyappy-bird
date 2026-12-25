@@ -8,6 +8,8 @@ var start_x: float = 0.0
 func _ready() -> void:
 	add_to_group("bird")
 	start_x = global_position.x
+	collision_layer = 1 
+	collision_mask = 0
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept") and not event.is_echo():

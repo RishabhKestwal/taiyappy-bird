@@ -1,7 +1,7 @@
 extends RigidBody2D
 
 @export var max_speed: float = 650.0
-@export var bounce_velocity: float = -700.0
+@export var bounce_velocity: float = -600.0
 @export var bird_recoil_velocity: float = 160.0
 @export var x_offset_from_bird: float = 0.0
 @export var hit_width: float = 90.0
