@@ -11,3 +11,43 @@ const COL_PINK := Color("#FFA6B8")
 const COL_CORAL := Color("#FF8A7A")
 const COL_TAN := Color("#F2DEC0")
 
+class SakuraLayer extends Control:
+	var petals: Array[Dictionary]
+
+	func _ready() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var rng := RandomNumberGenerator.new()
+		rng.randomize()
+		var vp: Vector2 = get_viewport_rect().size
+		for i in range(26):
+			var is_sparkle: bool = i % 4 == 0
+			petals.append({
+				"pos": Vector2(rng.randf_range(0.0, vp.x), rng.randf_range(0.0, vp.y)),
+				"speed": Vector2(rng.randf_range(-34.0, -14.0), rng.randf_range(16.0, 42.0)),
+				"size": rng.randf_range(3.5, 5.5) if is_sparkle else rng.randf_range(6.0, 11.0),
+				"rot": rng.randf_range(0.0, TAU),
+				"spin": rng.randf_range(-1.8, 1.8),
+				"sway": rng.randf_range(0.0, TAU),
+				"sparkle": is_sparkle,
+				"color": Color(1.0, 0.94, 0.62, 0.8) if is_sparkle else Color(1.0, 0.72, 0.82, rng.randf_range(0.55, 0.85))
+			})
+
+	func _process(delta: float) -> void:
+		var vp: Vector2 = get_viewport_rect().size
+		for p in petals:
+			var sway: float = float(p["sway"]) + delta * 1.9
+			p["sway"] = sway
+			var pos: Vector2 = p["pos"]
+			var spd: Vector2 = p["speed"]
+			pos.x += (spd.x + sin(sway) * 14.0) *delta
+			pos.y += spd.y * delta
+			p["rot"] = float(p["rot"]) + float(p["spin"]) * delta
+			if pos.y > vp.y + 20.0:
+				pos.y = -20.0
+				pos.x = randf_range(0.0, vp.x + 120.0)
+			if pos.x < -30.0:
+				pos.x = vp.x + 30.0
+			p["pos"] = pos
+		queue_redraw()
+
+	
