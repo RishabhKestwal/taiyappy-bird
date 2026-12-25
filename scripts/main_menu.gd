@@ -50,4 +50,16 @@ class SakuraLayer extends Control:
 			p["pos"] = pos
 		queue_redraw()
 
-	
+	func _draw() -> void:
+		for p in petals:
+			var pos: Vector2 = p["pos"]
+			var r: float = float(p["size"])
+			var col: Color = p["color"]
+			if bool(p["sparkle"]):
+				draw_circle(pos, r, col)  
+				draw_circle(pos, r * 0.45, Color(1.0, 1.0, 1.0, 0.9))
+			else:
+				draw_set_transform(pos, float(p["rot"]), Vector2(1.0, 0.62))
+				draw_circle(Vector2.ZERO, r, col)  
+				draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+				
