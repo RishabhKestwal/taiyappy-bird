@@ -80,3 +80,21 @@ class HappyFace extends Control:
 		draw_circle(c + Vector2(17.0, 7.0), 6.2, cheek)
 
 		if is_hovered:
+			draw_arc(c + Vector2(-12.0, -2.0), 6.2, PI + 0.35, TAU - 0.35, 12, ink, 3.6, true )
+			draw_arc(c + Vector2(17.0, -2.0), 6.2, PI + 0.35, TAU - 0.35, 12, ink, 3.6, true)
+			draw_arc(c + Vector2(0.0, 2.0), 11.5, 0.2, PI - 0.2, 16, ink, 4.2, true)  
+		else:
+			draw_circle(c + Vector2(-12.0, -5.0), 5.0, ink)
+			draw_circle(c + Vector2(12.0, -5.0), 5.0, ink)
+			draw_circle(c + Vector2(-13.5, -6.5), 1.8, Color.WHITE)
+			draw_circle(c + Vector2(10.5, -6.5), 1.8, Color.WHITE)
+			draw_arc(c + Vector2(0.0, 1.0), 10.0, 0.25, PI - 0.25, 16, ink, 3.8, true)
+
+		var time_acc: float = 0.0
+		var fading: bool = false
+		var play_hovered: bool = false
+		var play_pressed: bool = false
+
+		var title_label: Label
+		var best_badge: Label
+		var play_btn: Button 
