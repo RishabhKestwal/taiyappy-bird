@@ -98,3 +98,58 @@ class HappyFace extends Control:
 		var title_label: Label
 		var best_badge: Label
 		var play_btn: Button 
+		var happy_face: HappyFace
+		var mascot_bird: TextureRect
+		var mascot_taiyaki: TextureRect
+		var settings_overlay: ColorRect
+		var howto_overlay: ColorRect
+		var fade_rect: ColorRect
+		var volume_label: Label
+
+		var diff_buttons: Dictionary = {}
+		var goal_buttons: Dictionary = {}
+
+	func _ready() -> void:
+		set_anchor_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_build_background()
+		_build_mascots()
+		_build_center_menu()
+		_build_settings_overlay()
+		_build_how_to_overlay()
+		_build_fade()
+		_refresh_best_badge()
+		_refresh_settings_styles()
+
+		fade_rect.color = Color(1.0, 0.96, 0.88, 1.0)
+		var tw := create_tween()
+		tw.tween_property(fade_rect, "color: a", 0.0, 0.35)
+
+	func _process(delta: float) -> void:
+		time_acc += delta
+
+		if is_instance_valid(title_label):
+			title_label.pivot_offset = title_label.size * 0.5
+			var t_scale: float = 1.0 + sin(time_acc * 2.4) * 0.028
+			title_label.scale = Vector2(t_scale, t_scale)  
+			title_label.rotation = sin(time_acc * 1.4) * 0.018
+
+		if is_instance_valid(play_btn):
+			play_btn.pivot_offset = play_btn.size * 0.5
+			var target_s : float = 1.0 + sin(time_acc * 3.1) * 0.032
+			var target_r : float = 0.0
+			if play_pressed:
+				target_s = 0.94
+			elif play_hovered:
+				target_s = 1.07
+				target_r = sin(time_acc * 11.0) * 0.032
+			play_btn.scale = play_btn.scale.lerp(Vector2(target_s, target_s), minf(1.0, delta * 12.0))
+			play_btn.rotation = lerpf(play_btn.rotation, target_r, minf(1.0, delta * 12.0))
+
+			_animate_mascots()
+
+	func _load_tex_safe(candidates: Array[String]) -> Texture2D:
+		for path in candidates:
+			if ResourceLoader.exists(path):
+				return load(path) as Texture2D
+			return null
+
