@@ -62,4 +62,21 @@ class SakuraLayer extends Control:
 				draw_set_transform(pos, float(p["rot"]), Vector2(1.0, 0.62))
 				draw_circle(Vector2.ZERO, r, col)  
 				draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-				
+
+class HappyFace extends Control:
+	var is_hovered: bool = false
+
+	func set_hovered(val: bool) -> void:
+		if is_hovered != val:
+			is_hovered = val
+			queue_redraw()
+		
+	func _draw() -> void:
+		var c: Vector2 = size * 0.5
+		var ink := Color("#4A2511")
+		var cheek := Color("#FF7A8A", 0.72)
+
+		draw_circle(c + Vector2(-17.0, 7.0), 6.2, cheek)
+		draw_circle(c + Vector2(17.0, 7.0), 6.2, cheek)
+
+		if is_hovered:
